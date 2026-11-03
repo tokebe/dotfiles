@@ -13,11 +13,14 @@
    "close_on_focus_loss": true,
    "pop_to_root_on_close": true,
    "escape_key_behavior": "close_window",
+   "tray": {
+      "enabled": true
+   },
    "global_shortcuts": {
       "toggle": "control+SPACE"
    },
    "font": {
-      "rendering": "qt",
+      "rendering": "native",
       "normal": {
          "family": "Tokebe Nerd Font",
          "size": 16
@@ -50,6 +53,17 @@
       "clipboard:history"
    ],
    "providers": {
+      "@bl4zee1g/store.vicinae.bitwarden": {
+         "enabled": true,
+         "preferences": {
+            "rbwPath": "/opt/homebrew/bin/rbw"
+         },
+         "entrypoints": {
+            "browse-vault": {
+               "alias": "bw"
+            }
+         }
+      },
       "applications": {
          "preferences": {
             "defaultAction": "launch",
