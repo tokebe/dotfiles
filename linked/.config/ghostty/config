@@ -1,7 +1,7 @@
 ### Font
 font-family = "Tokebe Nerd Font"
 font-style = "Medium"
-font-size = 18
+font-size = 15
 adjust-cell-height = 10%
 
 ### Appearance
@@ -22,7 +22,7 @@ macos-titlebar-style = hidden
 macos-window-buttons = hidden
 
 ### Behavior
-mouse-scroll-multiplier = 0.5
+mouse-scroll-multiplier = precision:3,discrete:0.5
 scrollback-limit = 100000
 link-previews = true
 quit-after-last-window-closed = true
