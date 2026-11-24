@@ -31,6 +31,8 @@ return {
       })
       -- local rose_pine_palette = require('rose-pine.palette')
       require('rose-pine').setup({
+        variant = 'auto',
+        dark_variant = 'moon',
         highlight_groups = {
           WinSeparator = { fg = '#1f1d2e', bg = 'base' },
           CurSearch = { fg = 'base', bg = 'leaf', inherit = false },
@@ -53,6 +55,13 @@ return {
       vim.keymap.set('n', '<Leader>ott', ':TransparentToggle<CR>', {
         desc = 'Toggle transparent background',
       })
+      vim.keymap.set('n', '<Leader>otm', function()
+        if vim.o.background == 'dark' then
+          vim.o.background = 'light'
+        else
+          vim.o.background = 'dark'
+        end
+      end)
     end,
   },
 }
