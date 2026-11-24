@@ -1,4 +1,4 @@
-output "DP-1" {
+output "DP-3" {
     mode "3440x1440@99.998"
     position x=0 y=0
     focus-at-startup
@@ -11,6 +11,15 @@ output "DP-2" {
     position x=760 y=-1080
     transform "180"
     backdrop-color "#191724"
+}
+
+output "HDMI-A-1" {
+    position x=-400 y=1440
+    scale 1.5
+
+    layout {
+        gaps 14
+    }
 }
 
 output "eDP-1" {

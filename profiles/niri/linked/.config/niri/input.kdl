@@ -21,6 +21,10 @@ input {
 
     }
 
+    touch {
+        map-to-output "HDMI-A-1"
+    }
+
     // warp-mouse-to-focus
     // focus-follows-mouse
 }
