@@ -150,7 +150,8 @@ RULES: list[Rule] = [
     Rule(send_window_to_corner, ("resize", 20, 20), app_id="org.gnome.gitlab.cheywood.Buffer"),
     Rule(send_window_to_corner, app_id="bitwarden"),
     Rule(send_window_to_corner, app_title="Noctalia Update Script"),
-    Rule(float_window, (resize_window, 500, 800), app_title=re.compile(r"Extension:.*Bitwarden.*")),
+    Rule(send_window_to_corner, ("resize", 20, 20), app_id="io.ente.auth")
+    # Rule(float_window, (resize_window, 500, 800), app_title=re.compile(r"Extension:.*Bitwarden.*")),
 ]
 
 

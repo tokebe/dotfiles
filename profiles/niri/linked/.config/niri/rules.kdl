@@ -16,20 +16,19 @@ layer-rule {
 //     place-within-backdrop true
 // }
 
-
 layer-rule {
     match namespace="^noctalia-backdrop"
     place-within-backdrop true
 }
 
 layer-rule {
-    match namespace="^quick-terminal-overlay"
+    match namespace="quick-terminal-overlay"
     geometry-corner-radius 10
 }
 
 
 layer-rule {
-    match namespace="^noctalia-(bar-[^\"]+|(attached-)?panel|notification|osd)$"
+    match namespace="^noctalia-((attached-)?panel|notification|osd)$"
     background-effect {
         blur true
         xray false
@@ -37,12 +36,6 @@ layer-rule {
 }
 
 
-window-rule {
-  match app-id="dev.noctalia.Noctalia"
-  background-effect {
-      blur true
-  }
-}
 
 // Set a shadow for vicnae
 layer-rule {
@@ -77,6 +70,14 @@ window-rule {
         blur true
         xray true
     }
+}
+
+// Noctalia blur
+window-rule {
+  match app-id="dev.noctalia.Noctalia"
+  background-effect {
+      blur true
+  }
 }
 
 window-rule {
@@ -156,6 +157,7 @@ window-rule {
     match app-id="org.gnome.NautilusPreviewer"
     match app-id="org.gnome.gitlab.cheywood.Buffer"
     match app-id="it.mijorus.gearlever"
+    match app-id="io.ente.auth"
     open-floating true
 }
 
@@ -173,16 +175,9 @@ window-rule {
     default-window-height { fixed 260; }
 }
 
-// default size for onedrivegui
+// Small Apps
 window-rule {
-    match app-id="OneDriveGUI"
-    open-floating true
-    default-column-width { fixed 500; }
-    default-window-height { fixed 800; }
-}
-
-// Small bitwarden
-window-rule {
+    match app-id="io.ente.auth"
     match app-id="bitwarden"
     open-floating true
     default-column-width { fixed 500; }
