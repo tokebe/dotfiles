@@ -12,17 +12,26 @@ _dots_path_prepend() {
   esac
 }
 
+_dots_path_append() {
+  [ -d "$1" ] || return 0
+  case ":$PATH:" in
+    *":$1:"*) ;;
+    *) PATH="$PATH:$1" ;;
+  esac
+}
+
 # Prepended low-to-high priority
 _dots_path_prepend "$HOME/.pyenv/shims"
 _dots_path_prepend "$GOPATH/bin"
 _dots_path_prepend "$HOME/.cargo/bin"
 _dots_path_prepend "$HOME/.local/bin"
 case "$(uname -s)" in
-  Linux) _dots_path_prepend "/home/linuxbrew/.linuxbrew/bin" ;;
-  Darwin) _dots_path_prepend "/opt/homebrew/bin" ;;
+  Linux) _dots_path_append "/home/linuxbrew/.linuxbrew/bin" ;;
+  Darwin) _dots_path_append "/opt/homebrew/bin" ;;
 esac
 export PATH
 unset -f _dots_path_prepend
+unset -f _dots_path_append
 
 # pnpm's global bin
 case ":$PATH:" in *":$PNPM_HOME/bin:"*) ;; *) export PATH="$PNPM_HOME/bin:$PATH" ;; esac
