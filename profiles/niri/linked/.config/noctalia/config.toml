@@ -119,6 +119,7 @@ show_shortcuts = false
 builtin = "Rosé Pine"
 community_palette = "Rosey AMOLED"
 mode = "dark"
+sync_color_scheme = true
 source = "builtin"
 wallpaper_scheme = "m3-content"
 
