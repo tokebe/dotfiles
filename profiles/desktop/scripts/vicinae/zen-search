@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# @vicinae.schemaVersion 1
+# @vicinae.title Zen Search
+# @vicinae.description Search the web with Zen
+# @vicinae.author tokebe
+# @vicinae.keywords ["zen", "search", "web"]
+# @vicinae.mode compact
+# @vicinae.argument1 {"type": "text", "placeholder": "search term"}
+
+flatpak run app.zen_browser.zen --new-tab "https://duckduckgo.com/?q=$1"

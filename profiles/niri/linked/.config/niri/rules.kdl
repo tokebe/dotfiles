@@ -140,6 +140,7 @@ window-rule {
 // Picture in picture
 window-rule {
     match title="^Picture-in-Picture$"
+
     open-floating true
     default-column-width { fixed 720; }
     default-window-height { fixed 480; }
@@ -158,18 +159,22 @@ window-rule {
     match app-id="org.gnome.gitlab.cheywood.Buffer"
     match app-id="it.mijorus.gearlever"
     match app-id="io.ente.auth"
+    match title=r"^.*Little Zen$"
+
     open-floating true
 }
 
 // Apps that should open at minimum preset
 window-rule {
     match app-id="org.gnome.Nautilus"
+
     default-column-width { proportion 0.33333; }
 }
 
 // Make decibels tiny :)
 window-rule {
     match app-id="org.gnome.Decibels"
+
     open-floating true
     default-column-width { fixed 360; }
     default-window-height { fixed 260; }
@@ -179,6 +184,7 @@ window-rule {
 window-rule {
     match app-id="io.ente.auth"
     match app-id="bitwarden"
+
     open-floating true
     default-column-width { fixed 500; }
     default-window-height { fixed 800; }
@@ -187,8 +193,8 @@ window-rule {
 // Update script small
 window-rule {
     match title="Noctalia Update Script"
+
     open-floating true
     default-column-width { fixed 1000; }
     default-window-height { fixed 350; }
 }
-

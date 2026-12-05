@@ -3,8 +3,10 @@
 # pyright: reportAny=false
 # pyright: reportExplicitAny=false
 
+import asyncio
 from dataclasses import dataclass
 import json
+import math
 import re
 import subprocess
 from subprocess import CompletedProcess
@@ -12,7 +14,7 @@ import sys
 import threading
 from time import sleep
 import traceback
-from typing import Any, Callable, NamedTuple, TypedDict
+from typing import Any, Callable, Literal, NamedTuple, TypedDict
 
 FieldDict = TypedDict(
     "FieldDict",
@@ -61,7 +63,8 @@ def resize_window(event: dict[str, Any], x: int, y: int) -> None:
     _ = niri_action("set-window-width", "--id", window_id, str(x))
     _ = niri_action("set-window-height", "--id", window_id, str(y))
 
-def send_window_to_corner(event: dict[str, Any]) -> None:
+
+def send_window_to(event: dict[str, Any], where: Literal["top_left", "top", "top_right", "left", "center", "right", "bottom_left", "bottom", "bottom_right"]) -> None:
     # Do some math on size and current output to move to corner
     window_size = event["window"]["layout"]["window_size"]
     window_id = event["window"]["id"]
@@ -72,12 +75,36 @@ def send_window_to_corner(event: dict[str, Any]) -> None:
         fields["outputs"][output_id]["logical"]["height"],
     )
 
+
     gap = 20
     bar = 35
-    pos = (
-        output_size[0] - gap - window_size[0],
-        output_size[1] - gap - bar - window_size[1],
+
+    center_offset = (
+        math.floor((output_size[0] / 2) - (window_size[0] / 2)),
+        math.floor((output_size[1] / 2) - (window_size[1] / 2)),
+
     )
+
+    match where:
+        case "top_left":
+            pos = (gap, gap)
+        case "top":
+            pos = (center_offset[0], gap)
+        case "top_right":
+            pos = (output_size[0] - gap - window_size[0])
+        case "left":
+            pos = (gap, center_offset[1])
+        case "right":
+            pos = (output_size[0] - gap, center_offset[1])
+        case "bottom_left":
+            pos = (gap, output_size[1] - gap - window_size[1])
+        case "bottom":
+            pos = (center_offset[0], output_size[1] - gap - bar - window_size[1])
+        case "bottom_right":
+            pos = (output_size[0] - gap - window_size[0], output_size[1] - gap - window_size[1])
+        case _:
+            _ = niri_action("center-window", "--id", str(window_id))
+            return
 
     _ = niri_action(
         "move-floating-window",
@@ -90,8 +117,6 @@ def send_window_to_corner(event: dict[str, Any]) -> None:
     )
 
     pass
-
-
 
 def update_workspaces(event: dict[str, Any]) -> None:
     # Update the workspaces
@@ -138,35 +163,36 @@ class Rule():
 
         return False
 
-    def apply(self, event: dict[str, Any]) -> None:
+    async def apply(self, event: dict[str, Any]) -> None:
         if not self.match(event):
             return
         for opfunc, *args in self.operations:
+            await asyncio.sleep(0.05)
             opfunc(event, *args)
 
 RULES: list[Rule] = [
-    Rule(send_window_to_corner, app_id="OneDriveGUI"),
-    Rule(send_window_to_corner, app_id="Mullvad VPN"),
-    Rule(send_window_to_corner, ("resize", 20, 20), app_id="org.gnome.gitlab.cheywood.Buffer"),
-    Rule(send_window_to_corner, app_id="bitwarden"),
-    Rule(send_window_to_corner, app_title="Noctalia Update Script"),
-    Rule(send_window_to_corner, ("resize", 20, 20), app_id="io.ente.auth")
-    # Rule(float_window, (resize_window, 500, 800), app_title=re.compile(r"Extension:.*Bitwarden.*")),
+    Rule(( send_window_to, "bottom_right" ), app_id="OneDriveGUI"),
+    Rule(( send_window_to, "bottom_right" ), app_id="Mullvad VPN"),
+    Rule(( send_window_to, "bottom_right" ), app_id="org.gnome.gitlab.cheywood.Buffer"),
+    Rule(( send_window_to, "bottom_right" ), app_id="bitwarden"),
+    Rule(( send_window_to, "bottom_right" ), app_title="Noctalia Update Script"),
+    Rule(( send_window_to, "bottom_right" ), app_id="io.ente.auth"),
+    Rule((resize_window, 1400, 1000), (send_window_to, "center"), app_title=re.compile("^.*Little Zen$")),
 ]
 
 
 
-def handle_event(event: dict[str, Any]) -> None:
+async def handle_event(event: dict[str, Any]) -> None:
     if "OverviewOpenedOrClosed" in event:
         handle_overview(event["OverviewOpenedOrClosed"])
     elif "WindowOpenedOrChanged" in event:
         for rule in RULES:
-            rule.apply(event["WindowOpenedOrChanged"])
+            await rule.apply(event["WindowOpenedOrChanged"])
     elif "WorkspacesChanged" in event:
         update_workspaces(event["WorkspacesChanged"])
 
 
-def niri_stream() -> None:
+async def niri_stream() -> None:
     """Keep a Niri event stream open, parsing and handling events."""
     event_stream = subprocess.Popen(
         ["stdbuf", "-oL", "niri", "msg", "--json", "event-stream"],
@@ -190,7 +216,8 @@ def niri_stream() -> None:
             # Wait until first config load to start handling events
             if "ConfigLoaded" in event:
                 fields["config_loaded"] = True
-            handle_event(event)
+            await asyncio.create_task(handle_event(event))
+            await asyncio.sleep(0)
         except json.JSONDecodeError:
             print("ERROR: Event JSON parse failure.")
             continue
@@ -201,15 +228,17 @@ def niri_stream() -> None:
 
 
 def main() -> None:
-    threads = list[threading.Thread]()
-    threads.append(threading.Thread(target=niri_stream))
-
-    for thread in threads:
-        thread.start()
-
     try:
-        for thread in threads:
-            thread.join()
+        asyncio.run(niri_stream())
+    # threads = list[threading.Thread]()
+    # threads.append(threading.Thread(target=thread_entry))
+    #
+    # for thread in threads:
+    #     thread.start()
+    #
+    # try:
+    #     for thread in threads:
+    #         thread.join()
     except KeyboardInterrupt:
         sys.exit()
 

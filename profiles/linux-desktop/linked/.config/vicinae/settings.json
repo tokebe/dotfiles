@@ -64,6 +64,9 @@
             }
          }
       },
+      "ai": {
+         "enabled": false
+      },
       "applications": {
          "preferences": {
             "defaultAction": "launch",
@@ -109,6 +112,27 @@
             "search": {
                "alias": "f"
             }
+         }
+      },
+      "scripts": {
+         "preferences": {
+            "customDirs": [
+               "/home/alter/.dotfiles/profiles/desktop/scripts/vicinae"
+            ]
+         },
+         "entrypoints": {
+            "zen-search": {
+               "alias": "s"
+            }
+         }
+      },
+      "snippets": {
+         "preferences": {
+            "enabled": true,
+            "undo": true,
+            "layout": "",
+            "prePasteDelay": "0",
+            "keyDelay": "2"
          }
       }
    }
