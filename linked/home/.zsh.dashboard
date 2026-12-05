@@ -43,7 +43,7 @@ topline=" $os_icon   $system_uptime    $mem_used / $mem_total  󰋊  $mnt 
 
 echo
 
-image_path="$HOME/Filen_Local/wallpaper/images/ilya-kuvshinov-helmet.jpg"
+image_path="$HOME/Koofr Sync/wallpaper/images/ilya-kuvshinov-helmet.jpg"
 
 if [ -e "$image_path" ]; then
   fastfetch \
