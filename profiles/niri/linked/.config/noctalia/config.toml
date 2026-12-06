@@ -124,19 +124,19 @@ source = "builtin"
 wallpaper_scheme = "m3-content"
 
 [wallpaper]
-directory = "/home/alter/OneDrive/wallpaper/desktop-alter"
+directory = "/home/alter/Koofr Sync/wallpaper/desktop-alter"
 
 [wallpaper.automation]
 enabled = true
 
 [wallpaper.default]
-path = "/home/alter/OneDrive/wallpaper/desktop-alter/wallpaperflare.com_wallpaper(2).jpg"
+path = "/home/alter/Koofr Sync/wallpaper/desktop-alter/wallpaperflare.com_wallpaper(2).jpg"
 
 [wallpaper.last]
-path = "/home/alter/OneDrive/wallpaper/desktop-alter/wallpaperflare.com_wallpaper(2).jpg"
+path = "/home/alter/Koofr Sync/wallpaper/desktop-alter/wallpaperflare.com_wallpaper(2).jpg"
 
 [wallpaper.monitors.DP-1]
-path = "/home/alter/OneDrive/wallpaper/desktop-alter/wallpaperflare.com_wallpaper(2).jpg"
+path = "/home/alter/Koofr Sync/wallpaper/desktop-alter/wallpaperflare.com_wallpaper(2).jpg"
 
 [wallpaper.monitors.DP-2]
-path = "/home/alter/OneDrive/wallpaper/desktop-alter/wallpaperflare.com_wallpaper(2).jpg"
+path = "/home/alter/Koofr Sync/wallpaper/desktop-alter/wallpaperflare.com_wallpaper(2).jpg"
