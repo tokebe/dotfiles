@@ -38,4 +38,7 @@ quick-terminal-size = 30%,60%
 # custom-shader = ./shaders/bettercrt.glsl
 # ustom-shader = ./shaders/cursor_blaze.glsl
 
-keybind = global:cmd+backquote=toggle_quick_terminal
+keybind = global:alt+backquote=toggle_quick_terminal
+
+# MacOS specific config
+config-file = ../ghostty_macos/config.macos.ghostty
