@@ -41,9 +41,13 @@ class Link(BaseModel):
     """Information about an intended symlink."""
 
     src: Path
-    force: bool | None = Field(
+    relink: bool | None = Field(
         default=None,
-        description="Overwrite existing files/links; None inherits force_links",
+        description="Whether to replace an existing symlink. None inherits from file-level relink.",
+    )
+    overwrite: bool | None = Field(
+        default=None,
+        description="Whether to replace an existing 'real' file/dir. None inherits from file-level overwrite.",
     )
 
 
@@ -88,7 +92,8 @@ class Config(BaseModel):
 
     create: list[Path | CreateRule] = Field(default_factory=list)
     clean: list[Path | CleanRule] = Field(default_factory=list)
-    force_links: bool = False
+    relink: bool = False
+    overwrite: bool = False
     links: dict[str, str | Link] = Field(default_factory=dict)
     hooks: HookSet = Field(default_factory=HookSet)
 

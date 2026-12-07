@@ -1,4 +1,5 @@
-force_links = true
+relink = true
+overwrite = true
 
 [[create]]
 dir = "~/Applications"

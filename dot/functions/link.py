@@ -4,7 +4,7 @@ import shutil
 import subprocess
 from collections.abc import Iterator
 from pathlib import Path
-from typing import Literal
+from typing import Literal, NamedTuple
 
 from InquirerPy import inquirer
 from rich.console import Console
@@ -19,6 +19,14 @@ console = Console()
 
 
 Phases = set[Literal["create", "clean", "link"]]
+
+
+class ResolvedLink(NamedTuple):
+    """A resolved link source with its overwrite policy."""
+
+    src: Path
+    relink: bool
+    overwrite: bool
 
 
 def run_link(
@@ -161,54 +169,58 @@ def _link(active_profiles: ActiveProfiles, *, dry_run: bool = False) -> None:
             "GTrash not present, use permanent deletion for cleanup?", default=False
         ).execute()
 
-    for dest, (src, force) in _merge_link_configs(active_profiles).items():
-        _make_link(dest, src, force=force, dry_run=dry_run, unsafe_delete=unsafe_delete)
+    for dest, resolved in _merge_link_configs(active_profiles).items():
+        _make_link(dest, resolved, dry_run=dry_run, unsafe_delete=unsafe_delete)
 
 
 def _merge_link_configs(
     active_profiles: ActiveProfiles,
-) -> dict[Path, tuple[Path, bool]]:
-    """Merge every profile's links into target -> (source, force).
+) -> dict[Path, ResolvedLink]:
+    """Merge every profile's links into target -> ResolvedLink.
 
     Last active profile wins per resolved target.
     """
-    merged: dict[Path, tuple[Path, bool]] = {}
+    merged: dict[Path, ResolvedLink] = {}
 
     for name, config in active_profiles:
         root = profile_cwd(name) or REPO_ROOT
         for target, value in config.links.items():
-            src = str(value.src) if isinstance(value, Link) else value
-            if isinstance(value, Link) and value.force is not None:
-                force = value.force
+            if isinstance(value, Link):
+                src = str(value.src)
+                relink = config.relink if value.relink is None else value.relink
+                overwrite = (
+                    config.overwrite if value.overwrite is None else value.overwrite
+                )
             else:
-                force = config.force_links
+                src, relink, overwrite = value, config.relink, config.overwrite
             dest = Path(target).expanduser()
 
             if "*" not in src:
-                merged[dest] = (root / src, force)
+                merged[dest] = ResolvedLink(root / src, relink, overwrite)
                 continue
 
             matches = sorted(root.glob(src))
             if not matches:
                 console.print(f"{FAIL} LINK {dest}: no sources match {root / src}")
             for match in matches:
-                merged[dest / match.name] = (match, force)
+                merged[dest / match.name] = ResolvedLink(match, relink, overwrite)
 
     return merged
 
 
 def _make_link(
     dest: Path,
-    src: Path,
+    resolved: ResolvedLink,
     *,
-    force: bool,
     dry_run: bool = False,
     unsafe_delete: bool = False,
 ) -> None:
-    """Point dest at src.
+    """Point dest at its source.
 
-    By default, skips if already linked or file. Force overwrites.
+    A stale symlink is replaced only with relink; a real file/dir only with overwrite.
     """
+    src = resolved.src
+
     if not src.exists():
         console.print(f"{FAIL} LINK {dest}: missing source {src}")
         return
@@ -220,8 +232,10 @@ def _make_link(
         console.print(f"[PLANNED] LINK {dest}   [dim]{src}[/]")
         return
 
-    occupied = dest.is_symlink() or dest.exists()
-    if occupied and not force:
+    is_link = dest.is_symlink()
+    occupied = is_link or dest.exists()
+    allowed = (resolved.relink if is_link else resolved.overwrite) if occupied else True
+    if occupied and not allowed:
         console.print(f"{FAIL} LINK {dest}: target exists")
         return
 

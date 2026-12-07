@@ -168,8 +168,6 @@ def get_available_profiles() -> dict[str, ProfileConfig]:
     for path in sorted(PROFILES_DIR.glob("*/CONFIG.toml")):
         with path.open("rb") as file:
             config = ProfileConfig.model_validate(tomllib.load(file))
-        if "force_links" not in config.model_fields_set:  # inherit base when unset
-            config.force_links = CONFIG.force_links
         profiles[path.parent.name] = config
 
     return profiles
