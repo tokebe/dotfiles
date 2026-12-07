@@ -1,6 +1,5 @@
 local util = require('util')
 return {
-  -- Tools
   {
     'linrongbin16/gitlinker.nvim',
     config = function()
@@ -11,47 +10,18 @@ return {
       vim.keymap.set('n', '<Leader>gB', '<CMD>GitLink blame<CR>', { desc = 'Copy remote permalink for blame' })
     end,
   },
-  {
-    'sindrets/diffview.nvim',
-    config = function()
-      local actions = require('diffview.actions')
-
-      require('diffview').setup({
-        enhanced_diff_hl = true,
-        file_panel = {
-          win_config = {
-            position = 'right',
-          },
-        },
-        merge_tool = {
-          layout = 'diff3_mixed',
-        },
-        hooks = {
-          view_enter = function()
-            vim.cmd('WindowsDisableAutowidth')
-          end,
-          view_leave = function()
-            vim.cmd('WindowsEnableAutowidth')
-          end,
-        },
-        keymaps = {
-          view = {
-            { 'n', 'q', actions.close, { desc = 'Close Diffview' } },
-          },
-          file_panel = {
-            { 'n', 'q', actions.close, { desc = 'Close Diffview' } },
-          },
-          file_history_panel = {
-            { 'n', 'q', actions.close, { desc = 'Close Diffview' } },
-          },
-        },
-      })
-      vim.keymap.set('n', '<Leader>gd', ':DiffviewOpen<CR>', { desc = 'Open git diff view' })
-      vim.keymap.set('n', '<Leader>gh', ':DiffviewFileHistory<CR>', { desc = 'Open file history' })
-    end,
+  { -- Show status of issues linked in comments
+    'noamsto/resolved.nvim',
+    dependencies = { 'nvim-lua/plenary.nvim' },
+    event = 'VeryLazy',
+    opts = {},
   },
-  -- UI
-  {
+  { -- Inline conflict viewing and resolving, for when the more unwieldy diffview UI is not needed
+    'akinsho/git-conflict.nvim',
+    version = '*',
+    config = true,
+  },
+  { -- Primary integration
     'lewis6991/gitsigns.nvim',
     config = function()
       require('gitsigns').setup({
@@ -130,7 +100,64 @@ return {
       })
     end,
   },
-  {
+  { -- Dedicated UI for most other purposes
+    'NeogitOrg/neogit',
+    dependencies = {
+      'nvim-lua/plenary.nvim',
+      'sindrets/diffview.nvim',
+      'ibhagwan/fzf-lua',
+    },
+    config = function()
+      local neogit = require('neogit')
+      neogit.setup({
+        graph_style = 'unicode',
+        disable_insert_on_commit = true,
+        integrations = { fzf_lua = true },
+      })
+      vim.keymap.set('n', '<Leader>gg', '<CMD>Neogit cwd=%:p:h<CR>', { desc = 'Open neogit (current file repo)' })
+      vim.keymap.set('n', '<Leader>gG', '<CMD>Neogit<CR>', { desc = 'Open neogit (cwd repo)' })
+    end,
+  },
+  { -- For very complex conflicts
+    'sindrets/diffview.nvim',
+    config = function()
+      local actions = require('diffview.actions')
+
+      require('diffview').setup({
+        enhanced_diff_hl = true,
+        file_panel = {
+          win_config = {
+            position = 'right',
+          },
+        },
+        merge_tool = {
+          layout = 'diff3_mixed',
+        },
+        hooks = {
+          view_enter = function()
+            vim.cmd('WindowsDisableAutowidth')
+          end,
+          view_leave = function()
+            vim.cmd('WindowsEnableAutowidth')
+          end,
+        },
+        keymaps = {
+          view = {
+            { 'n', 'q', actions.close, { desc = 'Close Diffview' } },
+          },
+          file_panel = {
+            { 'n', 'q', actions.close, { desc = 'Close Diffview' } },
+          },
+          file_history_panel = {
+            { 'n', 'q', actions.close, { desc = 'Close Diffview' } },
+          },
+        },
+      })
+      vim.keymap.set('n', '<Leader>gd', ':DiffviewOpen<CR>', { desc = 'Open git diff view' })
+      vim.keymap.set('n', '<Leader>gh', ':DiffviewFileHistory<CR>', { desc = 'Open file history' })
+    end,
+  },
+  { -- For blame searching, usually prefer neogit
     'FabijanZulj/blame.nvim',
     config = function()
       require('blame').setup({
@@ -184,11 +211,4 @@ return {
       vim.keymap.set('n', 'gB', '<CMD>BlameToggle<CR>', { desc = 'Toggle blame mode' })
     end,
   },
-  { -- Show status of issues linked in comments
-    'noamsto/resolved.nvim',
-    dependencies = { 'nvim-lua/plenary.nvim' },
-    event = 'VeryLazy',
-    opts = {},
-  },
-  { 'akinsho/git-conflict.nvim', version = '*', config = true },
 }
