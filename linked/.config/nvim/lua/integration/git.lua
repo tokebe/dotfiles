@@ -55,6 +55,7 @@ return {
     'lewis6991/gitsigns.nvim',
     config = function()
       require('gitsigns').setup({
+        word_diff = true,
         signs = {
           add = { text = '┃' },
           change = { text = '┃' },
@@ -80,7 +81,8 @@ return {
               return ']h'
             end
             vim.schedule(function()
-              gs.next_hunk()
+              gs.nav_hunk('next')
+              vim.defer_fn(gs.preview_hunk_inline, 10)
             end)
             return '<Ignore>'
           end, { expr = true, desc = 'Next hunk' })
@@ -90,7 +92,8 @@ return {
               return '[h'
             end
             vim.schedule(function()
-              gs.prev_hunk()
+              gs.prev_hunk('prev')
+              vim.defer_fn(gs.preview_hunk_inline, 10)
             end)
             return '<Ignore>'
           end, { expr = true, desc = 'Previous hunk' })
@@ -108,7 +111,10 @@ return {
           vim.keymap.set('n', '<Leader>hu', gs.undo_stage_hunk, { desc = 'Unstage hunk' })
           vim.keymap.set('n', '<Leader>hR', gs.reset_buffer, { desc = 'Reset buffer' })
           vim.keymap.set('n', '<Leader>hp', gs.preview_hunk_inline, { desc = 'Preview hunk' })
-          vim.keymap.set('n', '<Leader>hd', gs.toggle_deleted, { desc = 'Toggle show deleted' })
+          vim.keymap.set('n', '<Leader>hh', gs.preview_hunk_inline, { desc = 'Preview hunk' })
+          vim.keymap.set('n', '<Leader>ha', function()
+            gs.diffthis(nil, { unified = true })
+          end, { desc = 'Toggle all hunk previews.' })
 
           -- Text object
           vim.keymap.set({ 'o', 'x' }, 'ih', ':<C-U>Gitsigns select_hunk<CR>')
