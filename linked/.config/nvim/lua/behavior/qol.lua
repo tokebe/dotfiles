@@ -2,6 +2,13 @@ local util = require('util')
 return {
   { -- Intelligent paste indenting. Not treesitter-intelligent; doesn't work on .py etc.
     'ku1ik/vim-pasta',
+    config = function()
+      -- Extend pasta's own defaults
+      local disabled = vim.g.pasta_disabled_filetypes or {}
+      -- Add standard excludes (breaks p/P binds otherwise)
+      vim.list_extend(disabled, require('config.filetype_excludes'))
+      vim.g.pasta_disabled_filetypes = disabled
+    end,
   },
   {
     'tenxsoydev/karen-yank.nvim',
@@ -292,8 +299,8 @@ return {
   },
   {
     'nacro90/numb.nvim',
-    config = function ()
+    config = function()
       require('numb').setup()
-    end
+    end,
   },
 }

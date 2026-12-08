@@ -110,7 +110,8 @@ return {
     config = function()
       local neogit = require('neogit')
       neogit.setup({
-        graph_style = 'unicode',
+        process_spinner = true,
+        graph_style = 'kitty',
         disable_insert_on_commit = true,
         integrations = { fzf_lua = true },
       })
