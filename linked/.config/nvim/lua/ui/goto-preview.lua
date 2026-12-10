@@ -1,31 +1,45 @@
+local popup_keys = { 'q', 'Q', '<CR>', '<C-s>', '<C-v>' }
+
 local remove_keymap = function()
   local internal = require('detour.internal')
   if next(internal.list_popups()) == nil then
-    vim.keymap.del('n', 'q')
-    vim.keymap.del('n', '<CR>')
+    for _, key in ipairs(popup_keys) do
+      vim.keymap.del('n', key)
+    end
   end
 end
 
 local add_keymap = function()
   local utils = require('detour.util')
+  local features = require('detour.features')
+
+  -- Close the stack and open buffer in the base window (nil) or a split of it
+  local redirect = function(split_cmd)
+    return function()
+      local popup_id = utils.find_top_popup()
+      local buf = vim.api.nvim_win_get_buf(popup_id)
+      local cursor = vim.api.nvim_win_get_cursor(popup_id)
+      _ = features.CloseCurrentStack()
+      if split_cmd then
+        vim.cmd(split_cmd)
+      end
+      vim.api.nvim_win_set_buf(0, buf)
+      vim.api.nvim_win_set_cursor(0, cursor)
+      remove_keymap()
+    end
+  end
+
   -- nowait: skip timeoutlen wait from global q: -> <nop> mapping
   vim.keymap.set('n', 'q', function()
     pcall(vim.api.nvim_win_close, utils.find_top_popup(), true)
     remove_keymap()
   end, { nowait = true })
   vim.keymap.set('n', 'Q', function()
-    local _ = require('detour.features').CloseCurrentStack()
+    local _ = features.CloseCurrentStack()
   end)
-  vim.keymap.set('n', '<CR>', function()
-    local popup_id = utils.find_top_popup()
-    local buf = vim.api.nvim_win_get_buf(popup_id)
-    local file = vim.api.nvim_buf_get_name(buf)
-    local r, c = unpack(vim.api.nvim_win_get_cursor(popup_id))
-    local _ = require('detour.features').CloseCurrentStack()
-    vim.cmd('e! ' .. file)
-    vim.api.nvim_win_set_cursor(0, { r, c })
-    remove_keymap()
-  end)
+  vim.keymap.set('n', '<CR>', redirect(nil))
+  vim.keymap.set('n', '<C-s>', redirect('split'))
+  vim.keymap.set('n', '<C-v>', redirect('vsplit'))
 end
 
 local picker_defaults = function(height)
@@ -127,12 +141,22 @@ local pick_and_detour = function(fzf_func, lsp_method, height)
   end
 end
 
+local pane_nav = require('config.detour-nav').pane_nav
+
 return {
   {
     'carbon-steel/detour.nvim',
     dependencies = { 'ibhagwan/fzf-lua' },
     config = function()
       local fzf = require('fzf-lua')
+
+      -- Ensure detour's movement autocmds are loaded at startup
+      require('detour.movements')
+
+      vim.keymap.set('n', '<c-h>', pane_nav('H', 'TmuxNavigateLeft'))
+      vim.keymap.set('n', '<c-j>', pane_nav('J', 'TmuxNavigateDown'))
+      vim.keymap.set('n', '<c-k>', pane_nav('K', 'TmuxNavigateUp'))
+      vim.keymap.set('n', '<c-l>', pane_nav('L', 'TmuxNavigateRight'))
       vim.keymap.set(
         'n',
         'gd',

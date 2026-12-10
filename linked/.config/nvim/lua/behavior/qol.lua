@@ -230,13 +230,16 @@ return {
       'TmuxNavigatorProcessList',
     },
     keys = {
-      { '<c-h>', '<cmd><C-U>TmuxNavigateLeft<cr>' },
-      { '<c-j>', '<cmd><C-U>TmuxNavigateDown<cr>' },
-      { '<c-k>', '<cmd><C-U>TmuxNavigateUp<cr>' },
-      { '<c-l>', '<cmd><C-U>TmuxNavigateRight<cr>' },
+      -- <c-hjkl> rebound in ui/goto-preview.lua to fix compatibility with detour windows
+      -- { '<c-h>', '<cmd><C-U>TmuxNavigateLeft<cr>' },
+      -- { '<c-j>', '<cmd><C-U>TmuxNavigateDown<cr>' },
+      -- { '<c-k>', '<cmd><C-U>TmuxNavigateUp<cr>' },
+      -- { '<c-l>', '<cmd><C-U>TmuxNavigateRight<cr>' },
       { '<c-\\>', '<cmd><C-U>TmuxNavigatePrevious<cr>' },
     },
     init = function()
+      -- Suppress the <c-hjkl> mappings since it's set manually for detour
+      vim.g.tmux_navigator_no_mappings = 1
       -- from https://github.com/alexghergh/nvim-tmux-navigation/blob/4898c98702954439233fdaf764c39636681e2861/lua/nvim-tmux-navigation/tmux_util.lua#L10-L13
       local function tmux_command(command)
         local tmux_socket = vim.fn.split(vim.env.TMUX, ',')[1]
