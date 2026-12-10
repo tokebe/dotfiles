@@ -52,7 +52,6 @@ return {
             end
             vim.schedule(function()
               gs.nav_hunk('next')
-              vim.defer_fn(gs.preview_hunk_inline, 10)
             end)
             return '<Ignore>'
           end, { expr = true, desc = 'Next hunk' })
@@ -63,7 +62,6 @@ return {
             end
             vim.schedule(function()
               gs.prev_hunk('prev')
-              vim.defer_fn(gs.preview_hunk_inline, 10)
             end)
             return '<Ignore>'
           end, { expr = true, desc = 'Previous hunk' })
