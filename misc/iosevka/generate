@@ -28,4 +28,7 @@ XDG_DATA_HOME="$scratch" ./iosevka_setup_env/bin/python3 iosevka-generate/iosevk
 
 mkdir -p "$cache"
 mv "$scratch/fonts/"*.ttf "$cache"/
+
+# new uuid so install-iosevka catches the update
+uuidgen > "$cache/.uuid"
 echo "Fonts written to $cache"
