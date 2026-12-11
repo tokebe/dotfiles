@@ -45,26 +45,17 @@ return {
         on_attach = function(bufnr)
           local gs = package.loaded.gitsigns
 
-          -- Navigation
-          vim.keymap.set('n', ']h', function()
-            if vim.wo.diff then
-              return ']h'
-            end
-            vim.schedule(function()
-              gs.nav_hunk('next')
-            end)
-            return '<Ignore>'
-          end, { expr = true, desc = 'Next hunk' })
+          -- Navigation (repeatable with ; and , via treesitter-textobjects)
+          local nav_hunk = require('nvim-treesitter-textobjects.repeatable_move').make_repeatable_move(function(opts)
+            gs.nav_hunk(opts.forward and 'next' or 'prev')
+          end)
 
+          vim.keymap.set('n', ']h', function()
+            nav_hunk({ forward = true })
+          end, { desc = 'Next hunk' })
           vim.keymap.set('n', '[h', function()
-            if vim.wo.diff then
-              return '[h'
-            end
-            vim.schedule(function()
-              gs.prev_hunk('prev')
-            end)
-            return '<Ignore>'
-          end, { expr = true, desc = 'Previous hunk' })
+            nav_hunk({ forward = false })
+          end, { desc = 'Previous hunk' })
 
           -- Actions
           vim.keymap.set('n', '<Leader>hs', gs.stage_hunk, { desc = 'Stage hunk' })
