@@ -34,7 +34,7 @@
    },
    "launcher_window": {
       "rounding": 10,
-      "opacity": 0.85,
+      "opacity": 0.5,
       "client_side_decorations": {
          "enabled": true,
          "border_width": 0
@@ -43,9 +43,15 @@
          "enabled": false
       },
       "floating_status_bar": false,
-      "material": "blur"
+      "dim_background": false,
+      "material": "blur",
+      "layer_shell": {
+         "enabled": true,
+         "layer": "overlay"
+      }
    },
    "favorites": [
+      "applications:obsidian",
       "applications:app.rufin.rufin",
       "applications:com.fastmail.Fastmail",
       "applications:dev.vencord.Vesktop",
@@ -61,6 +67,13 @@
          "entrypoints": {
             "browse-vault": {
                "alias": "bw"
+            }
+         }
+      },
+      "@luleyleo/store.vicinae.wiktionary": {
+         "entrypoints": {
+            "define": {
+               "alias": "d"
             }
          }
       },
@@ -98,8 +111,9 @@
             "ignorePasswords": true,
             "preserveTagged": true,
             "ignoredApps": [],
-            "evictionThreshold": "never",
-            "eraseOnStartup": false
+            "evictionThreshold": "31536000",
+            "eraseOnStartup": false,
+            "imageTaggingModel": "none"
          },
          "entrypoints": {
             "history": {
@@ -119,9 +133,11 @@
             "customDirs": [
                "/home/alter/.dotfiles/profiles/desktop/scripts/vicinae"
             ]
-         },
+         }
+      },
+      "shortcuts": {
          "entrypoints": {
-            "zen-search": {
+            "sct-7f7f6937634d": {
                "alias": "s"
             }
          }

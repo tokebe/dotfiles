@@ -38,12 +38,16 @@
       "rounding": 26,
       "opacity": 0.5,
       "client_side_decorations": {
-         "enabled": true
+         "enabled": false
       },
       "compact_mode": {
          "enabled": false
       },
-      "material": "liquid_glass"
+      "material": "liquid_glass",
+      "layer_shell": {
+         "enabled": "true",
+         "layer": "overlay"
+      }
    },
    "favorites": [
       "applications:com.fastmail.Fastmail",

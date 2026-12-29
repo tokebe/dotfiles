@@ -178,6 +178,7 @@ RULES: list[Rule] = [
     Rule(( send_window_to, "bottom_right" ), app_title="Noctalia Update Script"),
     Rule(( send_window_to, "bottom_right" ), app_id="io.ente.auth"),
     Rule((resize_window, 1400, 1000), (send_window_to, "center"), app_title=re.compile("^.*Little Zen$")),
+    Rule(float_window, (resize_window, 500, 800), (send_window_to, "center"), app_title=re.compile("^.*Bitwarden — Zen Browser$")),
 ]
 
 

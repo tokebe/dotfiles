@@ -35,9 +35,7 @@ layer-rule {
     }
 }
 
-
-
-// Set a shadow for vicnae
+// Vicinae config
 layer-rule {
     match namespace="^launcher$"
     match namespace="^vicinae$"
@@ -72,6 +70,16 @@ window-rule {
     }
 }
 
+// Focused window
+window-rule {
+    match is-focused=true
+    shadow {
+        // softness 10
+        // spread 3
+        // offset x=10 y=10
+    }
+}
+
 // Noctalia blur
 window-rule {
   match app-id="dev.noctalia.Noctalia"
@@ -81,7 +89,6 @@ window-rule {
 }
 
 window-rule {
-
     match app-id="vicinae"
     geometry-corner-radius 10
     clip-to-geometry true
@@ -89,18 +96,10 @@ window-rule {
         off
     }
     background-effect {
-        blur true
         xray false
     }
 }
 
-// lower opacity on unfocused windows (disabled because it's not helpful)
-window-rule {
-    match is-active=false is-focused=false is-window-cast-target=false
-    // match is-focused=false
-    // match is-window-cast-target=false
-    // opacity 0.95
-}
 
 // Floating windows have shadow
 window-rule {
@@ -160,6 +159,7 @@ window-rule {
     match app-id="it.mijorus.gearlever"
     match app-id="io.ente.auth"
     match title=r"^.*Little Zen$"
+    match title=r"^.*Bitwarden — Zen Browser$"
 
     open-floating true
 }
@@ -198,3 +198,4 @@ window-rule {
     default-column-width { fixed 1000; }
     default-window-height { fixed 350; }
 }
+
