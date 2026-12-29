@@ -40,6 +40,9 @@ layer-rule {
     match namespace="^launcher$"
     match namespace="^vicinae$"
 
+    // Once 26.12 is installed
+    // focus-on-type-in-overview true
+
     background-effect {
         xray false
     }

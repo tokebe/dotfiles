@@ -49,7 +49,8 @@ binds {
     Mod+Space repeat=false { spawn "vicinae" "toggle"; } // Launcher
     Mod+E repeat=false { spawn "nautilus" "-w"; } // Explorer
     Mod+b repeat=false { spawn "flatpak" "run" "org.gnome.gitlab.cheywood.Buffer"; } // Scratchpad
-    Mod+V { spawn-sh "noctalia msg panel-toggle clipboard"; } // Clipboard manager
+    // Mod+V { spawn-sh "noctalia msg panel-toggle clipboard"; } // Clipboard manager
+    Mod+V { spawn-sh "vicinae deeplink vicinae://launch/clipboard/history"; } // Clipboard manager
 
     //// System-level bindings
     Mod+Shift+Slash { show-hotkey-overlay; }
@@ -221,5 +222,11 @@ binds {
     Mod+Shift+Q repeat=false hotkey-overlay-title="Kill window by PID" { spawn "sh" "-c" "kill -9 $(niri msg focused-window|grep PID|awk '{print $2}')"; }
 
     Mod+Return { toggle-overview; }
+
+    // Once 26.12 is installed
+    // Mod {
+    //     release { toggle-overview; }
+    // }
+
     Mod+Shift+Tab { toggle-overview; }
 }

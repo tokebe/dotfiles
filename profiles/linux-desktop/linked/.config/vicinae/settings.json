@@ -44,11 +44,11 @@
       },
       "floating_status_bar": false,
       "dim_background": false,
-      "material": "blur",
       "layer_shell": {
-         "enabled": true,
-         "layer": "overlay"
-      }
+         "layer": "overlay",
+         "enabled": true
+      },
+      "material": "blur"
    },
    "favorites": [
       "applications:obsidian",
