@@ -47,10 +47,11 @@ binds {
 
     //Utilities
     Mod+Space repeat=false { spawn "vicinae" "toggle"; } // Launcher
-    Mod+E repeat=false { spawn "nautilus" "-w"; } // Explorer
+    Mod+E repeat=false { spawn "luciole"; } // Explorer
     Mod+b repeat=false { spawn "flatpak" "run" "org.gnome.gitlab.cheywood.Buffer"; } // Scratchpad
     // Mod+V { spawn-sh "noctalia msg panel-toggle clipboard"; } // Clipboard manager
     Mod+V { spawn-sh "vicinae deeplink vicinae://launch/clipboard/history"; } // Clipboard manager
+    Mod+Shift+Escape { spawn "flatpak" "run" "net.nokyan.Resources"; }
 
     //// System-level bindings
     Mod+Shift+Slash { show-hotkey-overlay; }

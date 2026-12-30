@@ -2,6 +2,7 @@ system = [
   "gamemode",       # Game mode utility
   "input-remapper", # Remap inputs from peripherals | https://github.com/sezanzeb/input-remapper
   "openal-soft",    # Headphone virtual surround support
+  "luciole",
 ]
 
 flatpak = [
@@ -17,6 +18,7 @@ flatpak = [
   "com.visualstudio.code",            # One day nvim will be good for debugging | https://code.visualstudio.com/
   "app.drey.Warp",                    # Like portal, but GUI | https://apps.gnome.org/Warp/
   "io.github.zen_browser.zen",        # Custom Firefox layer | https://zen-browser.app/
+  "io.github.diegopvlk.Cine",         # MPV-based video player | https://github.com/diegopvlk/Cine
 ]
 
 gearlever = [

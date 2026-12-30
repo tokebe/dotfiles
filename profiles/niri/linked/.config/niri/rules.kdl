@@ -161,6 +161,11 @@ window-rule {
     match app-id="org.gnome.gitlab.cheywood.Buffer"
     match app-id="it.mijorus.gearlever"
     match app-id="io.ente.auth"
+    match app-id="org.gnome.Loupe"
+    match app-id="net.nokyan.Resources"
+    match app-id="io.github.focustimerhq.FocusTimer"
+    match app-id="neovide"
+
     match title=r"^.*Little Zen$"
     match title=r"^.*Bitwarden — Zen Browser$"
 
